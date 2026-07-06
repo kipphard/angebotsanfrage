@@ -1,0 +1,389 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 André Kipphard
+# This file is distributed under the same license as the angebotsanfrage package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: angebotsanfrage 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-26 00:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: includes/class-admin.php:32 includes/class-admin.php:126
+msgid "Angebotsanfrage – Settings"
+msgstr ""
+
+#: includes/class-admin.php:33 includes/class-plugin.php:84
+#: includes/class-quote-cpt.php:36
+msgid "Angebotsanfrage"
+msgstr ""
+
+#: includes/class-admin.php:130
+msgid "Settings saved."
+msgstr ""
+
+#: includes/class-admin.php:141
+msgid "Button label"
+msgstr ""
+
+#: includes/class-admin.php:149
+msgid "Mode"
+msgstr ""
+
+#: includes/class-admin.php:154
+msgid "Show next to Add to Cart button"
+msgstr ""
+
+#: includes/class-admin.php:159
+msgid "Replace Add to Cart button"
+msgstr ""
+
+#: includes/class-admin.php:164
+msgid "Apply to"
+msgstr ""
+
+#: includes/class-admin.php:169
+msgid "All products"
+msgstr ""
+
+#: includes/class-admin.php:174
+msgid "Specific categories only"
+msgstr ""
+
+#: includes/class-admin.php:186
+msgid "Hold Ctrl/Cmd to select multiple."
+msgstr ""
+
+#: includes/class-admin.php:188
+msgid "No product categories found."
+msgstr ""
+
+#: includes/class-admin.php:194
+msgid "Hide prices"
+msgstr ""
+
+#: includes/class-admin.php:199
+msgid "Hide product prices on shop pages (CSS)"
+msgstr ""
+
+#: includes/class-admin.php:205
+msgid "Recipient email"
+msgstr ""
+
+#: includes/class-admin.php:210
+msgid "New requests will be sent to this address."
+msgstr ""
+
+#: includes/class-admin.php:214
+msgid "Form fields"
+msgstr ""
+
+#: includes/class-admin.php:218
+msgid "Name (required)"
+msgstr ""
+
+#: includes/class-admin.php:222 includes/class-frontend.php:242
+#: includes/class-quote-cpt.php:148
+msgid "Company"
+msgstr ""
+
+#: includes/class-admin.php:226 includes/class-frontend.php:249
+#: includes/class-quote-cpt.php:154
+msgid "Phone"
+msgstr ""
+
+#: includes/class-admin.php:230 includes/class-frontend.php:256
+#: includes/class-quote-cpt.php:160
+msgid "Message"
+msgstr ""
+
+#: includes/class-admin.php:236
+msgid "Save settings"
+msgstr ""
+
+#: includes/class-admin.php:243
+msgid "Pro features"
+msgstr ""
+
+#: includes/class-admin.php:244
+msgid "Angebotsanfrage Pro is active."
+msgstr ""
+
+#: includes/class-admin.php:246
+msgid "Convert quote → WooCommerce order (directly in admin)"
+msgstr ""
+
+#: includes/class-admin.php:247
+msgid "Generate PDF quote document"
+msgstr ""
+
+#: includes/class-admin.php:248
+msgid "Custom form fields"
+msgstr ""
+
+#: includes/class-admin.php:256
+msgid "Angebotsanfrage Pro"
+msgstr ""
+
+#: includes/class-admin.php:260
+msgid "Convert quote directly into a WooCommerce order"
+msgstr ""
+
+#: includes/class-admin.php:264
+msgid "Generate PDF quote document for customers"
+msgstr ""
+
+#: includes/class-admin.php:268
+msgid "Add custom form fields"
+msgstr ""
+
+#: includes/class-admin.php:273
+msgid "Upgrade now"
+msgstr ""
+
+#: includes/class-admin.php:page_id
+msgid "Quote list page"
+msgstr ""
+
+#: includes/class-admin.php:page_id
+msgid "— Select page —"
+msgstr ""
+
+#: includes/class-admin.php:page_id
+msgid "Page containing the [request-a-quote] shortcode. Used for the \"View quote list\" link after adding a product."
+msgstr ""
+
+#: includes/class-frontend.php:57 includes/class-quote-list.php:144
+msgid "Added to quote list."
+msgstr ""
+
+#: includes/class-frontend.php:58
+msgid "Removed."
+msgstr ""
+
+#: includes/class-frontend.php:59
+msgid "Error. Please reload the page."
+msgstr ""
+
+#: includes/class-frontend.php:60
+msgid "View quote list"
+msgstr ""
+
+#: includes/class-frontend.php:149
+msgid "Your request has been submitted successfully. We will be in touch shortly."
+msgstr ""
+
+#: includes/class-frontend.php:158
+msgid "An error occurred while submitting. Please try again."
+msgstr ""
+
+#: includes/class-frontend.php:167
+msgid "Your quote list"
+msgstr ""
+
+#: includes/class-frontend.php:170
+msgid "Your quote list is empty. Add products using the \"Request a quote\" button."
+msgstr ""
+
+#: includes/class-frontend.php:175 includes/class-quote-cpt.php:173
+msgid "Product"
+msgstr ""
+
+#: includes/class-frontend.php:176 includes/class-quote-cpt.php:174
+msgid "Quantity"
+msgstr ""
+
+#: includes/class-frontend.php:201
+#, php-format
+msgid "Remove %s"
+msgstr ""
+
+#: includes/class-frontend.php:214 includes/class-frontend.php:267
+msgid "Submit request"
+msgstr ""
+
+#: includes/class-frontend.php:223 includes/class-quote-cpt.php:136
+msgid "Name"
+msgstr ""
+
+#: includes/class-frontend.php:233 includes/class-quote-cpt.php:142
+msgid "Email"
+msgstr ""
+
+#: includes/class-frontend.php:263
+msgid "Required field"
+msgstr ""
+
+#: includes/class-frontend.php:381
+#, php-format
+msgid "New quote request from %s"
+msgstr ""
+
+#: includes/class-frontend.php:385
+msgid "A new quote request has been received:"
+msgstr ""
+
+#: includes/class-frontend.php:387
+msgid "Name: "
+msgstr ""
+
+#: includes/class-frontend.php:389
+msgid "Email: "
+msgstr ""
+
+#: includes/class-frontend.php:391
+msgid "Company: "
+msgstr ""
+
+#: includes/class-frontend.php:394
+msgid "Phone: "
+msgstr ""
+
+#: includes/class-frontend.php:397
+msgid "Message:"
+msgstr ""
+
+#: includes/class-frontend.php:400
+msgid "Requested products:"
+msgstr ""
+
+#: includes/class-frontend.php:409
+#, php-format
+msgid "View request in admin: %s"
+msgstr ""
+
+#: includes/class-frontend.php:427
+#, php-format
+msgid "Your quote request at %s"
+msgstr ""
+
+#: includes/class-frontend.php:432
+#, php-format
+msgid "Hello %s,"
+msgstr ""
+
+#: includes/class-frontend.php:433
+msgid "Hello,"
+msgstr ""
+
+#: includes/class-frontend.php:436
+msgid "thank you for your quote request. We have received the following products:"
+msgstr ""
+
+#: includes/class-frontend.php:444
+msgid "We will get back to you as soon as possible."
+msgstr ""
+
+#: includes/class-frontend.php:445
+#, php-format
+msgid "Kind regards,\\n%s"
+msgstr ""
+
+#: includes/class-helpers.php:121 includes/class-order-converter.php:83
+msgid "Permission denied."
+msgstr ""
+
+#: includes/class-order-converter.php:38
+msgid "Convert to order (Pro)"
+msgstr ""
+
+#: includes/class-order-converter.php:57
+msgid "Order created:"
+msgstr ""
+
+#: includes/class-order-converter.php:69
+msgid "Creates a WooCommerce order (draft) with the requested products and sends the customer a payment link."
+msgstr ""
+
+#: includes/class-order-converter.php:72
+msgid "Convert now"
+msgstr ""
+
+#: includes/class-order-converter.php:88
+msgid "Invalid request ID."
+msgstr ""
+
+#: includes/class-order-converter.php:95
+msgid "Quote request not found."
+msgstr ""
+
+#: includes/class-order-converter.php:150
+msgid "Created from quote request."
+msgstr ""
+
+#: includes/class-plugin.php:85
+msgid "WooCommerce must be installed and activated for this plugin to work."
+msgstr ""
+
+#: includes/class-quote-cpt.php:35 includes/class-quote-cpt.php:37
+msgid "Quote requests"
+msgstr ""
+
+#: includes/class-quote-cpt.php:38
+msgid "All requests"
+msgstr ""
+
+#: includes/class-quote-cpt.php:39
+msgid "View request"
+msgstr ""
+
+#: includes/class-quote-cpt.php:40
+msgid "Search requests"
+msgstr ""
+
+#: includes/class-quote-cpt.php:41
+msgid "No requests found."
+msgstr ""
+
+#: includes/class-quote-cpt.php:42
+msgid "No requests in trash."
+msgstr ""
+
+#: includes/class-quote-cpt.php:72
+msgid "Customer"
+msgstr ""
+
+#: includes/class-quote-cpt.php:73
+msgid "Products"
+msgstr ""
+
+#: includes/class-quote-cpt.php:74
+msgid "Date"
+msgstr ""
+
+#: includes/class-quote-cpt.php:109
+msgid "Quote details"
+msgstr ""
+
+#: includes/class-quote-cpt.php:132
+msgid "Contact details"
+msgstr ""
+
+#: includes/class-quote-cpt.php:166
+msgid "Requested products"
+msgstr ""
+
+#: includes/class-quote-cpt.php:168
+msgid "No products saved."
+msgstr ""
+
+#: includes/class-quote-cpt.php:192
+#, php-format
+msgid "Product #%d (deleted)"
+msgstr ""
+
+#: includes/class-quote-list.php:136 includes/class-quote-list.php:159
+msgid "Invalid product."
+msgstr ""
+
+#: includes/class-quote-list.php:167
+msgid "Removed from quote list."
+msgstr ""

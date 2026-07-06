@@ -48,11 +48,7 @@ final class Plugin {
 	 * Laufzeit-Hooks registrieren.
 	 */
 	public function boot() {
-		load_plugin_textdomain(
-			'angebotsanfrage',
-			false,
-			dirname( plugin_basename( AGA_FILE ) ) . '/languages'
-		);
+		// Translations load automatically (WP 4.6+ just-in-time): WordPress.org language packs by slug + the bundled languages/kipphard-request-a-quote-<locale>.mo.
 
 		// WooCommerce ist Pflicht – ohne es läuft nichts.
 		if ( ! class_exists( 'WooCommerce' ) ) {
@@ -81,8 +77,8 @@ final class Plugin {
 		?>
 		<div class="notice notice-error">
 			<p>
-				<strong><?php esc_html_e( 'Angebotsanfrage', 'angebotsanfrage' ); ?>:</strong>
-				<?php esc_html_e( 'WooCommerce muss installiert und aktiviert sein, damit dieses Plugin funktioniert.', 'angebotsanfrage' ); ?>
+				<strong><?php esc_html_e( 'Angebotsanfrage', 'kipphard-request-a-quote' ); ?>:</strong>
+				<?php esc_html_e( 'WooCommerce must be installed and activated for this plugin to work.', 'kipphard-request-a-quote' ); ?>
 			</p>
 		</div>
 		<?php

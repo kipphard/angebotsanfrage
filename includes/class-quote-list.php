@@ -15,16 +15,16 @@ defined( 'ABSPATH' ) || exit;
 class Quote_List {
 
 	/** Session-Schlüssel für die Angebotsliste. */
-	const SESSION_KEY = 'aga_quote_list';
+	const SESSION_KEY = 'kipphard_request_a_quote_list';
 
 	/**
 	 * Hooks registrieren.
 	 */
 	public function hooks() {
-		add_action( 'wp_ajax_aga_add_to_quote', array( $this, 'ajax_add' ) );
-		add_action( 'wp_ajax_nopriv_aga_add_to_quote', array( $this, 'ajax_add' ) );
-		add_action( 'wp_ajax_aga_remove_from_quote', array( $this, 'ajax_remove' ) );
-		add_action( 'wp_ajax_nopriv_aga_remove_from_quote', array( $this, 'ajax_remove' ) );
+		add_action( 'wp_ajax_kipphard_request_a_quote_add_to_quote', array( $this, 'ajax_add' ) );
+		add_action( 'wp_ajax_nopriv_kipphard_request_a_quote_add_to_quote', array( $this, 'ajax_add' ) );
+		add_action( 'wp_ajax_kipphard_request_a_quote_remove_from_quote', array( $this, 'ajax_remove' ) );
+		add_action( 'wp_ajax_nopriv_kipphard_request_a_quote_remove_from_quote', array( $this, 'ajax_remove' ) );
 	}
 
 	// -------------------------------------------------------------------------
@@ -123,9 +123,11 @@ class Quote_List {
 	 * Öffentlich → Nonce + Produktvalidierung zwingend.
 	 */
 	public function ajax_add() {
-		check_ajax_referer( 'aga_quote_action', 'nonce' );
+		check_ajax_referer( 'kipphard_request_a_quote_action', 'nonce' );
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified in check_ajax_referer() above.
 		$product_id = absint( isset( $_POST['product_id'] ) ? $_POST['product_id'] : 0 );
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified in check_ajax_referer() above.
 		$qty        = absint( isset( $_POST['qty'] ) ? $_POST['qty'] : 1 );
 
 		if ( $qty < 1 ) {
@@ -133,15 +135,19 @@ class Quote_List {
 		}
 
 		if ( ! $this->is_valid_product( $product_id ) ) {
-			wp_send_json_error( array( 'message' => __( 'Ungültiges Produkt.', 'angebotsanfrage' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Invalid product.', 'kipphard-request-a-quote' ) ), 400 );
 		}
 
 		$this->add( $product_id, $qty );
 
+		$pid          = (int) Helpers::get( 'page_id' );
+		$redirect_url = $pid ? (string) get_permalink( $pid ) : '';
+
 		wp_send_json_success(
 			array(
-				'count'   => $this->count(),
-				'message' => __( 'Zur Angebotsliste hinzugefügt.', 'angebotsanfrage' ),
+				'count'        => $this->count(),
+				'message'      => __( 'Added to quote list.', 'kipphard-request-a-quote' ),
+				'redirect_url' => $redirect_url,
 			)
 		);
 	}
@@ -151,12 +157,13 @@ class Quote_List {
 	 * Öffentlich → Nonce zwingend.
 	 */
 	public function ajax_remove() {
-		check_ajax_referer( 'aga_quote_action', 'nonce' );
+		check_ajax_referer( 'kipphard_request_a_quote_action', 'nonce' );
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified in check_ajax_referer() above.
 		$product_id = absint( isset( $_POST['product_id'] ) ? $_POST['product_id'] : 0 );
 
 		if ( ! $this->is_valid_product( $product_id ) ) {
-			wp_send_json_error( array( 'message' => __( 'Ungültiges Produkt.', 'angebotsanfrage' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Invalid product.', 'kipphard-request-a-quote' ) ), 400 );
 		}
 
 		$this->remove( $product_id );
@@ -164,7 +171,7 @@ class Quote_List {
 		wp_send_json_success(
 			array(
 				'count'   => $this->count(),
-				'message' => __( 'Aus der Angebotsliste entfernt.', 'angebotsanfrage' ),
+				'message' => __( 'Removed from quote list.', 'kipphard-request-a-quote' ),
 			)
 		);
 	}

@@ -35,6 +35,53 @@
 	}
 
 	/**
+	 * Zeigt eine kurze Status-Meldung (toast) am unteren Bildschirmrand.
+	 *
+	 * @param {string}  message   Anzuzeigender Text.
+	 * @param {boolean} success   True = Erfolg, false = Fehler.
+	 * @param {string}  [linkUrl] Optionale URL für einen Aktions-Link.
+	 * @param {string}  [linkLabel] Linktext.
+	 */
+	function showNotice( message, success, linkUrl, linkLabel ) {
+		var notice = document.getElementById( 'aga-notice' );
+		if ( ! notice ) {
+			notice = document.createElement( 'div' );
+			notice.id = 'aga-notice';
+			document.body.appendChild( notice );
+		}
+
+		// Inhalt leeren (DOM-Methoden — kein innerHTML mit dynamischen Werten).
+		while ( notice.firstChild ) {
+			notice.removeChild( notice.firstChild );
+		}
+
+		// 'kip-ui' am Element selbst, damit Design-Tokens auf Body-Ebene auflösen.
+		notice.className = 'kip-ui kip-notice ' + ( success ? 'kip-notice--success' : 'kip-notice--error' );
+
+		notice.appendChild( document.createTextNode( message ) );
+
+		if ( linkUrl && linkLabel ) {
+			var link = document.createElement( 'a' );
+			link.href = linkUrl;
+			link.textContent = linkLabel;
+			link.className = 'kip-notice__link';
+			notice.appendChild( link );
+		}
+
+		// Kurz warten, dann einblenden (CSS-Transition).
+		clearTimeout( notice._showTimer );
+		notice._showTimer = setTimeout( function () {
+			notice.classList.add( 'is-visible' );
+		}, 10 );
+
+		// Auto-hide; länger sichtbar wenn ein klickbarer Link vorhanden ist.
+		clearTimeout( notice._hideTimer );
+		notice._hideTimer = setTimeout( function () {
+			notice.classList.remove( 'is-visible' );
+		}, ( linkUrl && linkLabel ) ? 6000 : 3000 );
+	}
+
+	/**
 	 * "Angebot anfragen"-Buttons initialisieren.
 	 */
 	function initAddButtons() {
@@ -57,19 +104,15 @@
 			doAjax( 'aga_add_to_quote', productId, qty, function ( success, result ) {
 				btn.disabled = false;
 				if ( success ) {
-					btn.textContent = data.i18n ? data.i18n.added : '';
-					setTimeout( function () {
-						btn.textContent = btn.getAttribute( 'data-original-label' ) || btn.textContent;
-					}, 2000 );
+					var i18n      = data.i18n || {};
+					var linkUrl   = ( result.redirect_url && typeof result.redirect_url === 'string' ) ? result.redirect_url : '';
+					var linkLabel = linkUrl ? ( i18n.view_list || '' ) : '';
+					showNotice( i18n.added || '', true, linkUrl, linkLabel );
 					updateCountBadge( result.count );
 				} else {
-					alert( data.i18n ? data.i18n.error : 'Fehler' );
+					showNotice( ( data.i18n && data.i18n.error ) ? data.i18n.error : 'Error', false );
 				}
 			} );
-
-			if ( ! btn.getAttribute( 'data-original-label' ) ) {
-				btn.setAttribute( 'data-original-label', btn.textContent );
-			}
 		} );
 	}
 
@@ -119,7 +162,7 @@
 					}
 				} else {
 					btn.disabled = false;
-					alert( data.i18n ? data.i18n.error : 'Fehler' );
+					alert( data.i18n ? data.i18n.error : 'Error' );
 				}
 			} );
 		} );

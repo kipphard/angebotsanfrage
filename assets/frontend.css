@@ -1,118 +1,106 @@
-/* Angebotsanfrage – Frontend-Styles */
+/**
+ * Angebotsanfrage — frontend styles, built on the shared kip-ui design system.
+ * The quote page is scoped under .kip-request-a-quote (tokens from kip-ui);
+ * the "Request a quote" button in the shop loop lives outside the wrapper,
+ * so it picks up .kip-btn--primary from kip-ui directly.
+ * Values fall back gracefully if kip-ui is absent.
+ */
 
-/* Angebot-anfragen-Button */
-.aga-add-to-quote {
-	background: #2271b1;
-	color: #fff;
-	border: none;
-	cursor: pointer;
-	margin-top: 8px;
-	display: inline-block;
-}
-
-.aga-add-to-quote:hover,
-.aga-add-to-quote:focus {
-	background: #135e96;
-	color: #fff;
-}
-
-.aga-add-to-quote:disabled {
-	opacity: 0.6;
-	cursor: default;
-}
-
-/* Preise ausblenden (wenn hide_price aktiv) */
-.aga-hide-price .price,
-.aga-hide-price .woocommerce-Price-amount {
-	display: none !important;
-}
-
-/* Angebotsliste Container */
+/* ── Quote-page wrapper ──────────────────────────────────────────────────── */
 .aga-quote-wrap {
 	max-width: 800px;
 	margin: 0 auto;
 }
 
-/* Notices */
-.aga-notice {
-	padding: 12px 16px;
-	border-radius: 4px;
-	margin-bottom: 20px;
+/* ── Notices (inline, non-toast) ─────────────────────────────────────────── */
+/* kip-notice classes handle styling; keep .aga-notice-* as fallback hooks. */
+.aga-quote-wrap .kip-notice,
+.aga-quote-wrap .aga-notice {
+	margin-bottom: 24px;
+	padding: var(--kip-pad, 14px) var(--kip-pad, 16px);
+	border-radius: var(--kip-radius, 10px);
 }
-
-.aga-notice-success {
+.aga-quote-wrap .aga-notice-success {
 	background: #edfaef;
 	border: 1px solid #00a32a;
 	color: #1a4731;
 }
-
-.aga-notice-error {
+.aga-quote-wrap .aga-notice-error {
 	background: #fce8e8;
 	border: 1px solid #d63638;
 	color: #5c1d1e;
 }
 
-/* Angebotsliste Abschnitt */
-.aga-quote-list {
-	margin-bottom: 32px;
+/* ── Preise ausblenden (wenn hide_price aktiv) ───────────────────────────── */
+.aga-hide-price .price,
+.aga-hide-price .woocommerce-Price-amount {
+	display: none !important;
 }
 
+/* ── Quote list section ──────────────────────────────────────────────────── */
+.aga-quote-list {
+	margin-bottom: 36px;
+}
 .aga-quote-list h3 {
 	margin-top: 0;
+	font-size: 1.15em;
 }
 
-.aga-empty {
-	color: #646970;
+/* Empty state */
+.aga-quote-wrap .aga-empty {
+	color: var(--kip-muted, #667085);
 	font-style: italic;
+	margin: 0;
 }
 
-/* Tabelle */
+/* ── Quote table (kip-table provides base styles) ────────────────────────── */
 .aga-list-table {
 	width: 100%;
 	border-collapse: collapse;
 	margin-top: 12px;
 }
-
 .aga-list-table th,
 .aga-list-table td {
-	padding: 10px 12px;
+	padding: 10px 14px;
 	text-align: left;
-	border-bottom: 1px solid #dcdcde;
+	border-bottom: 1px solid var(--kip-border, #e4e7ec);
+	vertical-align: middle;
 }
-
 .aga-list-table th {
-	background: #f6f7f7;
+	background: var(--kip-surface-2, #f6f7f9);
 	font-weight: 600;
+	color: var(--kip-fg, #111827);
+}
+.aga-list-table td:last-child {
+	text-align: right;
+	width: 48px;
+}
+.aga-list-table a {
+	color: var(--kip-fg, #111827);
+	text-decoration: none;
+}
+.aga-list-table a:hover {
+	color: var(--kip-accent, #2563eb);
 }
 
-/* Entfernen-Button */
-.aga-remove-from-quote {
-	background: none;
-	border: none;
-	color: #d63638;
-	font-size: 18px;
-	line-height: 1;
-	cursor: pointer;
-	padding: 2px 6px;
-}
+/* Remove button inherits .kip-btn .kip-btn--ghost .kip-btn--sm from kip-ui */
 
-.aga-remove-from-quote:hover {
-	color: #8a1f1f;
-}
-
-/* Formular */
+/* ── Request form ─────────────────────────────────────────────────────────── */
 .aga-quote-form h3 {
 	margin-top: 0;
+	font-size: 1.15em;
 }
 
+/* .kip-field wraps each form row; .kip-label styles the label */
 .aga-form .aga-field {
-	margin-bottom: 16px;
+	margin-bottom: 18px;
 }
-
+.aga-form .kip-label,
 .aga-form label {
 	display: block;
 	font-weight: 600;
-	margin-bottom: 4px;
+	margin-bottom: 5px;
+	color: var(--kip-fg, #111827);
 }
 
 .aga-form input[type="text"],
@@ -121,40 +109,60 @@
 .aga-form textarea {
 	width: 100%;
 	max-width: 480px;
-	padding: 8px 10px;
-	border: 1px solid #8c8f94;
-	border-radius: 3px;
-	font-size: 14px;
+	padding: 9px 12px;
+	border: 1px solid var(--kip-border, #e4e7ec);
+	border-radius: var(--kip-radius-sm, 8px);
+	font: inherit;
+	font-size: 0.97em;
+	background: var(--kip-surface, #fff);
+	color: var(--kip-fg, #111827);
 	box-sizing: border-box;
+	transition: border-color 0.18s;
 }
-
+.aga-form input[type="text"]:focus,
+.aga-form input[type="email"]:focus,
+.aga-form input[type="tel"]:focus,
+.aga-form textarea:focus {
+	border-color: var(--kip-accent, #2563eb);
+	outline: none;
+	box-shadow: 0 0 0 3px var(--kip-accent-alpha, rgba(37, 99, 235, 0.12));
+}
 .aga-form textarea {
 	resize: vertical;
 }
 
 .aga-required {
-	color: #d63638;
+	color: var(--kip-danger, #d63638);
 	margin-left: 2px;
 }
-
 .aga-required-note {
-	font-size: 12px;
-	color: #646970;
-	margin-bottom: 16px;
+	font-size: 0.82em;
+	color: var(--kip-muted, #667085);
+	margin-bottom: 18px;
 }
 
-.aga-submit {
-	background: #2271b1;
-	color: #fff;
-	border: none;
-	padding: 10px 20px;
-	font-size: 15px;
-	cursor: pointer;
-	border-radius: 3px;
+/* Submit button inherits .kip-btn .kip-btn--primary from kip-ui */
+
+/* ── "View quote list" inline link after add-to-quote ────────────────────── */
+.aga-view-list {
+	display: inline-flex;
+	align-items: center;
+	margin-left: 10px;
+	font-size: 0.9em;
+	font-weight: 600;
+	color: var(--kip-accent, #2563eb);
+	text-decoration: none;
+}
+.aga-view-list:hover {
+	color: var(--kip-accent-hover, #1d4ed8);
+	text-decoration: underline;
 }
 
-.aga-submit:hover,
-.aga-submit:focus {
-	background: #135e96;
-	color: #fff;
+@media (max-width: 480px) {
+	.aga-form input[type="text"],
+	.aga-form input[type="email"],
+	.aga-form input[type="tel"],
+	.aga-form textarea {
+		max-width: 100%;
+	}
 }

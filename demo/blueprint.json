@@ -23,7 +23,7 @@
       "step": "installPlugin",
       "pluginData": {
         "resource": "url",
-        "url": "https://github.com/kipphard/request-a-quote/releases/download/v0.3.1/request-a-quote-0.3.1.zip"
+        "url": "https://github.com/kipphard/kipphard-request-a-quote/releases/download/v0.4.0/kipphard-request-a-quote-0.4.0.zip"
       },
       "options": {
         "activate": true
@@ -38,12 +38,12 @@
       "path": "/wordpress/wp-content/mu-plugins/kip-demo-panel.php",
       "data": {
         "resource": "url",
-        "url": "https://raw.githubusercontent.com/kipphard/request-a-quote/main/demo/kip-demo-panel.php"
+        "url": "https://raw.githubusercontent.com/kipphard/kipphard-request-a-quote/main/demo/kip-demo-panel.php"
       }
     },
     {
       "step": "runPHP",
-      "code": "<?php require_once '/wordpress/wp-load.php';\nif ( class_exists( 'WC_Product_Simple' ) ) {\n  $names = array( 'Pro Workbench XL', 'Industrial Heavy-Duty Shelf 200 cm', 'Bulk Industrial Cleaner 25 L' );\n  foreach ( $names as $n ) {\n    $p = new WC_Product_Simple();\n    $p->set_name( $n );\n    $p->set_status( 'publish' );\n    $p->set_catalog_visibility( 'visible' );\n    $p->set_regular_price( '' );\n    $p->save();\n  }\n}\n$page_id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Request a Quote', 'post_content' => '[request-a-quote]' ) );\n$s = get_option( 'aga_settings', array() );\n$s['kip_style_enabled'] = true;\n$s['kip_preset'] = 'soft';\n$s['kip_accent'] = '#f0834e';\n$s['mode'] = 'add';\n$s['hide_price'] = true;\n$s['page_id'] = $page_id;\nupdate_option( 'aga_settings', $s );\nupdate_option('kip_demo_panel_config', array('option' => 'aga_settings', 'toggles' => array(array('label' => 'Quote mode', 'key' => 'mode', 'options' => array(array('val' => 'add', 'label' => 'Alongside cart'), array('val' => 'replace', 'label' => 'Quote only'))))));\n"
+      "code": "<?php require_once '/wordpress/wp-load.php';\nif ( class_exists( 'WC_Product_Simple' ) ) {\n  $names = array( 'Pro Workbench XL', 'Industrial Heavy-Duty Shelf 200 cm', 'Bulk Industrial Cleaner 25 L' );\n  foreach ( $names as $n ) {\n    $p = new WC_Product_Simple();\n    $p->set_name( $n );\n    $p->set_status( 'publish' );\n    $p->set_catalog_visibility( 'visible' );\n    $p->set_regular_price( '' );\n    $p->save();\n  }\n}\n$page_id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Request a Quote', 'post_content' => '[kipphard_request_a_quote]' ) );\n$s = get_option( 'kipphard_request_a_quote_settings', array() );\n$s['kip_style_enabled'] = true;\n$s['kip_preset'] = 'soft';\n$s['kip_accent'] = '#f0834e';\n$s['mode'] = 'add';\n$s['hide_price'] = true;\n$s['page_id'] = $page_id;\nupdate_option( 'kipphard_request_a_quote_settings', $s );\nupdate_option('kip_demo_panel_config', array('option' => 'kipphard_request_a_quote_settings', 'toggles' => array(array('label' => 'Quote mode', 'key' => 'mode', 'options' => array(array('val' => 'add', 'label' => 'Alongside cart'), array('val' => 'replace', 'label' => 'Quote only'))))));\n"
     }
   ]
 }

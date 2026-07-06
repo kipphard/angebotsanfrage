@@ -1,6 +1,6 @@
 <?php
 /**
- * Custom Post Type „aga_quote" registrieren und im Admin anzeigen.
+ * Custom Post Type „kipphard_raq_quote" registrieren und im Admin anzeigen.
  *
  * @package Kipphard\Angebotsanfrage
  */
@@ -19,8 +19,8 @@ class Quote_Cpt {
 	 */
 	public function hooks() {
 		add_action( 'init', array( __CLASS__, 'register' ) );
-		add_filter( 'manage_aga_quote_posts_columns', array( $this, 'columns' ) );
-		add_action( 'manage_aga_quote_posts_custom_column', array( $this, 'column_content' ), 10, 2 );
+		add_filter( 'manage_kipphard_raq_quote_posts_columns', array( $this, 'columns' ) );
+		add_action( 'manage_kipphard_raq_quote_posts_custom_column', array( $this, 'column_content' ), 10, 2 );
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_boxes' ) );
 	}
 
@@ -29,17 +29,17 @@ class Quote_Cpt {
 	 */
 	public static function register() {
 		register_post_type(
-			'aga_quote',
+			'kipphard_raq_quote',
 			array(
 				'labels'              => array(
-					'name'               => __( 'Angebotsanfragen', 'angebotsanfrage' ),
-					'singular_name'      => __( 'Angebotsanfrage', 'angebotsanfrage' ),
-					'menu_name'          => __( 'Angebotsanfragen', 'angebotsanfrage' ),
-					'all_items'          => __( 'Alle Anfragen', 'angebotsanfrage' ),
-					'view_item'          => __( 'Anfrage ansehen', 'angebotsanfrage' ),
-					'search_items'       => __( 'Anfragen suchen', 'angebotsanfrage' ),
-					'not_found'          => __( 'Keine Anfragen gefunden.', 'angebotsanfrage' ),
-					'not_found_in_trash' => __( 'Keine Anfragen im Papierkorb.', 'angebotsanfrage' ),
+					'name'               => __( 'Quote requests', 'kipphard-request-a-quote' ),
+					'singular_name'      => __( 'Angebotsanfrage', 'kipphard-request-a-quote' ),
+					'menu_name'          => __( 'Quote requests', 'kipphard-request-a-quote' ),
+					'all_items'          => __( 'All requests', 'kipphard-request-a-quote' ),
+					'view_item'          => __( 'View request', 'kipphard-request-a-quote' ),
+					'search_items'       => __( 'Search requests', 'kipphard-request-a-quote' ),
+					'not_found'          => __( 'No requests found.', 'kipphard-request-a-quote' ),
+					'not_found_in_trash' => __( 'No requests in trash.', 'kipphard-request-a-quote' ),
 				),
 				'public'              => false,
 				'show_ui'             => true,
@@ -69,9 +69,9 @@ class Quote_Cpt {
 	 */
 	public function columns( array $columns ) {
 		unset( $columns['date'] );
-		$columns['aga_customer']    = __( 'Kunde', 'angebotsanfrage' );
-		$columns['aga_items_count'] = __( 'Produkte', 'angebotsanfrage' );
-		$columns['date']            = __( 'Datum', 'angebotsanfrage' );
+		$columns['kipphard_request_a_quote_customer']    = __( 'Customer', 'kipphard-request-a-quote' );
+		$columns['kipphard_request_a_quote_items_count'] = __( 'Products', 'kipphard-request-a-quote' );
+		$columns['date']            = __( 'Date', 'kipphard-request-a-quote' );
 		return $columns;
 	}
 
@@ -82,10 +82,10 @@ class Quote_Cpt {
 	 * @param int    $post_id Post-ID.
 	 */
 	public function column_content( $column, $post_id ) {
-		if ( 'aga_customer' === $column ) {
-			$name    = get_post_meta( $post_id, '_aga_name', true );
-			$email   = get_post_meta( $post_id, '_aga_email', true );
-			$company = get_post_meta( $post_id, '_aga_company', true );
+		if ( 'kipphard_request_a_quote_customer' === $column ) {
+			$name    = get_post_meta( $post_id, '_kipphard_raq_name', true );
+			$email   = get_post_meta( $post_id, '_kipphard_raq_email', true );
+			$company = get_post_meta( $post_id, '_kipphard_raq_company', true );
 			echo esc_html( $name );
 			if ( $company ) {
 				echo ' <span style="color:#646970;">(' . esc_html( $company ) . ')</span>';
@@ -93,8 +93,8 @@ class Quote_Cpt {
 			echo '<br><a href="mailto:' . esc_attr( $email ) . '">' . esc_html( $email ) . '</a>';
 		}
 
-		if ( 'aga_items_count' === $column ) {
-			$items = get_post_meta( $post_id, '_aga_items', true );
+		if ( 'kipphard_request_a_quote_items_count' === $column ) {
+			$items = get_post_meta( $post_id, '_kipphard_raq_items', true );
 			$items = is_array( $items ) ? $items : array();
 			echo esc_html( count( $items ) );
 		}
@@ -105,10 +105,10 @@ class Quote_Cpt {
 	 */
 	public function add_meta_boxes() {
 		add_meta_box(
-			'aga_quote_details',
-			__( 'Angebotsdetails', 'angebotsanfrage' ),
+			'kipphard_raq_quote_details',
+			__( 'Quote details', 'kipphard-request-a-quote' ),
 			array( $this, 'render_meta_box' ),
-			'aga_quote',
+			'kipphard_raq_quote',
 			'normal',
 			'high'
 		);
@@ -120,58 +120,58 @@ class Quote_Cpt {
 	 * @param \WP_Post $post Aktueller Post.
 	 */
 	public function render_meta_box( $post ) {
-		$name    = get_post_meta( $post->ID, '_aga_name', true );
-		$email   = get_post_meta( $post->ID, '_aga_email', true );
-		$company = get_post_meta( $post->ID, '_aga_company', true );
-		$phone   = get_post_meta( $post->ID, '_aga_phone', true );
-		$message = get_post_meta( $post->ID, '_aga_message', true );
-		$items   = get_post_meta( $post->ID, '_aga_items', true );
+		$name    = get_post_meta( $post->ID, '_kipphard_raq_name', true );
+		$email   = get_post_meta( $post->ID, '_kipphard_raq_email', true );
+		$company = get_post_meta( $post->ID, '_kipphard_raq_company', true );
+		$phone   = get_post_meta( $post->ID, '_kipphard_raq_phone', true );
+		$message = get_post_meta( $post->ID, '_kipphard_raq_message', true );
+		$items   = get_post_meta( $post->ID, '_kipphard_raq_items', true );
 		$items   = is_array( $items ) ? $items : array();
 		?>
 		<div class="aga-meta-box">
-			<h3><?php esc_html_e( 'Kontaktdaten', 'angebotsanfrage' ); ?></h3>
+			<h3><?php esc_html_e( 'Contact details', 'kipphard-request-a-quote' ); ?></h3>
 			<table class="form-table" style="max-width:600px;">
 				<?php if ( $name ) : ?>
 				<tr>
-					<th><?php esc_html_e( 'Name', 'angebotsanfrage' ); ?></th>
+					<th><?php esc_html_e( 'Name', 'kipphard-request-a-quote' ); ?></th>
 					<td><?php echo esc_html( $name ); ?></td>
 				</tr>
 				<?php endif; ?>
 				<?php if ( $email ) : ?>
 				<tr>
-					<th><?php esc_html_e( 'E-Mail', 'angebotsanfrage' ); ?></th>
+					<th><?php esc_html_e( 'Email', 'kipphard-request-a-quote' ); ?></th>
 					<td><a href="mailto:<?php echo esc_attr( $email ); ?>"><?php echo esc_html( $email ); ?></a></td>
 				</tr>
 				<?php endif; ?>
 				<?php if ( $company ) : ?>
 				<tr>
-					<th><?php esc_html_e( 'Unternehmen', 'angebotsanfrage' ); ?></th>
+					<th><?php esc_html_e( 'Company', 'kipphard-request-a-quote' ); ?></th>
 					<td><?php echo esc_html( $company ); ?></td>
 				</tr>
 				<?php endif; ?>
 				<?php if ( $phone ) : ?>
 				<tr>
-					<th><?php esc_html_e( 'Telefon', 'angebotsanfrage' ); ?></th>
+					<th><?php esc_html_e( 'Phone', 'kipphard-request-a-quote' ); ?></th>
 					<td><?php echo esc_html( $phone ); ?></td>
 				</tr>
 				<?php endif; ?>
 				<?php if ( $message ) : ?>
 				<tr>
-					<th><?php esc_html_e( 'Nachricht', 'angebotsanfrage' ); ?></th>
+					<th><?php esc_html_e( 'Message', 'kipphard-request-a-quote' ); ?></th>
 					<td><?php echo nl2br( esc_html( $message ) ); ?></td>
 				</tr>
 				<?php endif; ?>
 			</table>
 
-			<h3><?php esc_html_e( 'Angefragte Produkte', 'angebotsanfrage' ); ?></h3>
+			<h3><?php esc_html_e( 'Requested products', 'kipphard-request-a-quote' ); ?></h3>
 			<?php if ( empty( $items ) ) : ?>
-				<p><?php esc_html_e( 'Keine Produkte gespeichert.', 'angebotsanfrage' ); ?></p>
+				<p><?php esc_html_e( 'No products saved.', 'kipphard-request-a-quote' ); ?></p>
 			<?php else : ?>
 				<table class="widefat fixed striped" style="max-width:600px;">
 					<thead>
 						<tr>
-							<th><?php esc_html_e( 'Produkt', 'angebotsanfrage' ); ?></th>
-							<th style="width:80px;"><?php esc_html_e( 'Menge', 'angebotsanfrage' ); ?></th>
+							<th><?php esc_html_e( 'Product', 'kipphard-request-a-quote' ); ?></th>
+							<th style="width:80px;"><?php esc_html_e( 'Quantity', 'kipphard-request-a-quote' ); ?></th>
 						</tr>
 					</thead>
 					<tbody>
@@ -189,7 +189,11 @@ class Quote_Cpt {
 										</a>
 										<span style="color:#646970;font-size:11px;"> (#<?php echo esc_html( $product_id ); ?>)</span>
 									<?php else : ?>
-										<?php echo esc_html( sprintf( __( 'Produkt #%d (gelöscht)', 'angebotsanfrage' ), $product_id ) ); ?>
+										<?php echo esc_html( sprintf(
+											/* translators: %d: product ID */
+											__( 'Product #%d (deleted)', 'kipphard-request-a-quote' ),
+											$product_id
+										) ); ?>
 									<?php endif; ?>
 								</td>
 								<td><?php echo esc_html( $qty ); ?></td>

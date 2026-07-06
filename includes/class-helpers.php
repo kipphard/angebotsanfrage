@@ -18,16 +18,7 @@ class Helpers {
 	const CAP = 'manage_options';
 
 	/** Options-Key für die Plugin-Einstellungen. */
-	const OPT_SETTINGS = 'aga_settings';
-
-	/**
-	 * Prüft ob die Pro-Lizenz aktiv ist. Standardmäßig false.
-	 *
-	 * @return bool
-	 */
-	public static function is_pro() {
-		return (bool) apply_filters( 'aga_is_pro', defined( 'AGA_PRO' ) && AGA_PRO );
-	}
+	const OPT_SETTINGS = 'kipphard_request_a_quote_settings';
 
 	/**
 	 * Liefert die Standard-Einstellungen des Plugins.
@@ -35,8 +26,8 @@ class Helpers {
 	 * @return array<string,mixed>
 	 */
 	public static function defaults() {
-		return array(
-			'button_label'    => 'Angebot anfragen',
+		$base = array(
+			'button_label'    => 'Request a quote',
 			'mode'            => 'add',
 			'apply_to'        => 'all',
 			'categories'      => array(),
@@ -46,7 +37,12 @@ class Helpers {
 			'field_company'   => true,
 			'field_phone'     => false,
 			'field_message'   => true,
+			'page_id'         => 0,
 		);
+		if ( class_exists( '\Kipphard\Shared\Appearance' ) ) {
+			$base = array_merge( $base, \Kipphard\Shared\Appearance::defaults() );
+		}
+		return $base;
 	}
 
 	/**
@@ -96,8 +92,8 @@ class Helpers {
 			$recipient_email = get_bloginfo( 'admin_email' );
 		}
 
-		return array(
-			'button_label'    => isset( $raw['button_label'] ) ? sanitize_text_field( wp_unslash( $raw['button_label'] ) ) : 'Angebot anfragen',
+		$clean = array(
+			'button_label'    => isset( $raw['button_label'] ) ? sanitize_text_field( wp_unslash( $raw['button_label'] ) ) : 'Request a quote',
 			'mode'            => $mode,
 			'apply_to'        => $apply_to,
 			'categories'      => $categories,
@@ -107,7 +103,12 @@ class Helpers {
 			'field_company'   => ! empty( $raw['field_company'] ),
 			'field_phone'     => ! empty( $raw['field_phone'] ),
 			'field_message'   => ! empty( $raw['field_message'] ),
+			'page_id'         => absint( isset( $raw['page_id'] ) ? $raw['page_id'] : 0 ),
 		);
+		if ( class_exists( '\Kipphard\Shared\Appearance' ) ) {
+			$clean = array_merge( $clean, \Kipphard\Shared\Appearance::sanitize( $raw ) );
+		}
+		return $clean;
 	}
 
 	/**
@@ -118,7 +119,7 @@ class Helpers {
 	 */
 	public static function guard_post( $action, $field = '_wpnonce' ) {
 		if ( ! current_user_can( self::CAP ) ) {
-			wp_die( esc_html__( 'Keine Berechtigung.', 'angebotsanfrage' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'Permission denied.', 'kipphard-request-a-quote' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( $action, $field );
 	}

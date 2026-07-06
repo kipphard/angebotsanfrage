@@ -1,87 +1,109 @@
-=== Angebotsanfrage – Request a Quote für WooCommerce ===
-Contributors: andrekipphard
-Tags: woocommerce, request a quote, b2b, wholesale, angebotsanfrage
+=== Kipphard Request a Quote for WooCommerce ===
+Contributors: kipphard
+Tags: request a quote, woocommerce, b2b, quote, angebotsanfrage
 Requires at least: 6.4
-Tested up to: 6.7
-Stable tag: 0.1.0
+Tested up to: 7.0
 Requires PHP: 7.4
+Stable tag: 0.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Ermöglicht B2B- und Großhandels-Kunden, Produkte in eine Angebotsliste zu legen und eine Anfrage abzuschicken – ohne Preise preiszugeben.
+Let B2B and wholesale customers add products to a quote list and submit a request — without exposing prices. Honest scope, clean UX.
 
 == Description ==
 
-**Angebotsanfrage** ist ein schlankes WooCommerce-Plugin für B2B- und Großhandels-Shops, die keine öffentlichen Preise zeigen möchten oder individuelle Angebote erstellen wollen.
+**Kipphard Request a Quote for WooCommerce** is a lean plugin for B2B and wholesale shops that don't want to show public prices or need to handle individual quotes. Customers add products to a quote list and submit a request; you receive an email and an admin record.
 
-**Wie es funktioniert:**
+**What this plugin does:**
 
-1. Der Kunde sieht auf Produkt- und Shop-Seiten einen „Angebot anfragen"-Button.
-2. Produkte landen in einer **Angebotsliste** (ähnlich dem Warenkorb) – ohne Preis.
-3. Über den Shortcode `[angebotsanfrage]` schickt der Kunde eine Anfrage ab (Name, E-Mail, Nachricht u. a. – konfigurierbar).
-4. Der Shop-Inhaber erhält eine E-Mail mit allen Details. Die Anfrage wird als eigener Beitragstyp im Admin gespeichert.
+* Adds a "Request a quote" button to product and shop pages (alongside or instead of the Add-to-Cart button)
+* Session-based **quote list** (via WooCommerce Session) — products without prices, similar to a cart
+* Quote request form rendered via the `[kipphard_request_a_quote]` shortcode: configurable fields (name, email, company, phone, message)
+* Admin and customer **email notifications** on every submission
+* Each request is saved as a custom post type (`kipphard_raq_quote`) in the WordPress admin
+* Optional: hide prices site-wide via CSS
+* Selectively enable the quote button for all products or specific categories only
+* No external requests, no tracking — everything runs on your own server
 
-**Kostenlose Funktionen:**
+**What this plugin does NOT do:**
 
-* „Angebot anfragen"-Button neben oder anstelle des Warenkorb-Buttons
-* Sitzungsbasierte Angebotsliste (WooCommerce Session)
-* Konfigurierbare Formularfelder (Name, Unternehmen, Telefon, Nachricht)
-* Preise optional ausblenden (CSS)
-* Anfragen als Custom Post Type `aga_quote` gespeichert
-* Admin- und Kunden-E-Mail-Benachrichtigung
-* Shortcode `[angebotsanfrage]` für jede Seite
-* Anwenden auf alle Produkte oder nur bestimmte Kategorien
+This plugin does not replace a full quoting or CRM system. It is deliberately small: a button, a list, a form, a notification.
 
-**Angebotsanfrage Pro:**
+**Kipphard Request a Quote Pro** (separate plugin, [learn more](https://kipphard.com/products/angebotsanfrage)) adds advanced workflows: converting a submitted quote directly into a WooCommerce draft order, PDF quote documents, and fully custom form fields.
 
-* Angebot direkt in eine WooCommerce-Bestellung (Entwurf) umwandeln
-* PDF-Angebotsdokument generieren
-* Benutzerdefinierte Formularfelder
 
-→ [Jetzt upgraden](https://products.kipphard.com/angebotsanfrage)
-
-**Warum nicht YITH Request a Quote?**
-
-Ehrlicher Umfang, keine aufgeblähten Abhängigkeiten, klare Trennung zwischen freier und Pro-Version.
+*Hinweis (DE): Dieses Plugin ermöglicht B2B- und Großhandels-Kunden, Produkte in eine Angebotsliste zu legen und eine Angebotsanfrage abzuschicken – ohne Preise preiszugeben. Die Benutzeroberfläche ist auf Deutsch verfügbar.*
 
 == Installation ==
 
-1. Plugin hochladen und aktivieren.
-2. WooCommerce muss installiert und aktiv sein.
-3. Unter **WooCommerce → Angebotsanfrage** die Einstellungen anpassen.
-4. Shortcode `[angebotsanfrage]` auf einer Seite einfügen (z. B. „Angebotsliste").
+1. Upload the `kipphard-request-a-quote` folder to `/wp-content/plugins/`, or install it from the Plugins screen in your WordPress admin.
+2. Activate the plugin. WooCommerce must be installed and active — the plugin will show a notice and deactivate itself if WooCommerce is missing.
+3. Go to **WooCommerce → Request a Quote** and adjust settings (button label, which products, whether to hide prices).
+4. Create a page, add the `[kipphard_request_a_quote]` shortcode to it, and link to that page from your menu or the button.
 
 == Frequently Asked Questions ==
 
-= Benötige ich WooCommerce? =
+= Does this plugin require WooCommerce? =
 
-Ja, WooCommerce ist Pflicht. Das Plugin zeigt einen Hinweis und deaktiviert sich selbst, wenn WooCommerce fehlt.
+Yes. WooCommerce is a hard dependency. The plugin shows an admin notice and deactivates itself if WooCommerce is not active.
 
-= Kann ich den Button-Text ändern? =
+= Can I change the button label? =
 
-Ja, unter WooCommerce → Angebotsanfrage → Button-Beschriftung.
+Yes. Go to **WooCommerce → Request a Quote → Button label** and enter any text you like.
 
-= Kann ich Preise ausblenden? =
+= Can I hide prices? =
 
-Ja, die Option „Preise ausblenden" blendet `.price`-Elemente per CSS aus.
+Yes. The "Hide prices" option suppresses `.price` elements via CSS across the storefront.
 
-= Werden Anfragen gespeichert? =
+= Are requests saved? =
 
-Ja, jede Anfrage wird als Beitragstyp `aga_quote` im WordPress-Admin gespeichert.
+Yes. Every submitted request is stored as the custom post type `kipphard_raq_quote` in your WordPress admin, including all form fields and the product list.
+
+= Does any data leave my server? =
+
+No. All processing happens locally. No data is sent to any third party.
+
+= Which shortcode do I use for the quote form? =
+
+Place `[kipphard_request_a_quote]` on any page. It renders the quote list (items added by the customer) together with the submission form.
 
 == Screenshots ==
 
-1. Einstellungsseite im WordPress-Admin
-2. „Angebot anfragen"-Button auf der Produktseite
-3. Angebotsliste mit Formular (Shortcode)
-4. Angebotsanfrage im Admin-Backend
+1. Settings page in the WordPress admin (button label, category filter, price hiding).
+2. "Request a quote" button on a product page.
+3. The quote list and request form rendered by the `[request-a-quote]` shortcode.
+4. A submitted quote request in the WordPress admin backend.
 
 == Changelog ==
 
+= 0.4.0 =
+* Renamed to Kipphard Request a Quote for WooCommerce. All internal option/action/meta names and the shortcode ([kipphard_request_a_quote]) now use a unique plugin-specific prefix. The free version contains no license-gated code; quote-to-order conversion is available as a separate Pro plugin.
+
+
+= 0.3.1 =
+* Bottom-right toast notification for add/remove actions; appearance settings translatable in de_DE.
+
+= 0.3.0 =
+* Shared Kipphard design system (kip-ui) for a consistent, theme-safe look across the plugin UI.
+
+= 0.2.0 =
+* English source baseline; German (de_DE) translation added.
+
 = 0.1.0 =
-* Erstveröffentlichung.
+* Initial release.
+* "Request a quote" button on product and shop pages (configurable per category).
+* Session-based quote list via WooCommerce Session.
+* `[request-a-quote]` shortcode: quote list + request form (name, email, company, phone, message).
+* Custom post type `aga_quote` to store every submission in the admin.
+* Admin and customer email notifications on submission.
+* Optional price-hiding via CSS.
+* No external dependencies, no tracking.
 
 == Upgrade Notice ==
 
-= 0.1.0 =
-Erstveröffentlichung.
+= 0.4.0 =
+Renamed to Kipphard Request a Quote; unique prefixes; shortcode renamed.
+
+
+= 0.3.1 =
+Maintenance release. No database changes.

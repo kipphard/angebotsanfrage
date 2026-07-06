@@ -20,7 +20,7 @@ class Admin {
 	public function hooks() {
 		add_action( 'admin_menu', array( $this, 'register_menus' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
-		add_action( 'admin_post_aga_save_settings', array( $this, 'handle_save_settings' ) );
+		add_action( 'admin_post_kipphard_request_a_quote_save_settings', array( $this, 'handle_save_settings' ) );
 	}
 
 	/**
@@ -29,10 +29,10 @@ class Admin {
 	public function register_menus() {
 		add_submenu_page(
 			'woocommerce',
-			__( 'Angebotsanfrage – Einstellungen', 'angebotsanfrage' ),
-			__( 'Angebotsanfrage', 'angebotsanfrage' ),
+			__( 'Angebotsanfrage – Settings', 'kipphard-request-a-quote' ),
+			__( 'Angebotsanfrage', 'kipphard-request-a-quote' ),
 			Helpers::CAP,
-			AGA_SLUG,
+			KIPPHARD_REQUEST_A_QUOTE_SLUG,
 			array( $this, 'render_settings' )
 		);
 	}
@@ -43,20 +43,23 @@ class Admin {
 	 * @param string $hook Aktueller Admin-Seiten-Hook.
 	 */
 	public function enqueue_assets( $hook ) {
-		if ( 'woocommerce_page_' . AGA_SLUG !== $hook ) {
+		if ( 'woocommerce_page_' . KIPPHARD_REQUEST_A_QUOTE_SLUG !== $hook ) {
 			return;
+		}
+		if ( is_readable( KIPPHARD_REQUEST_A_QUOTE_DIR . 'shared/kip-admin.css' ) ) {
+			wp_enqueue_style( 'kip-admin', KIPPHARD_REQUEST_A_QUOTE_URL . 'shared/kip-admin.css', array(), KIPPHARD_REQUEST_A_QUOTE_VERSION );
 		}
 		wp_enqueue_style(
 			'aga-admin',
-			AGA_URL . 'assets/admin.css',
+			KIPPHARD_REQUEST_A_QUOTE_URL . 'assets/admin.css',
 			array(),
-			AGA_VERSION
+			KIPPHARD_REQUEST_A_QUOTE_VERSION
 		);
 		wp_enqueue_script(
 			'aga-admin',
-			AGA_URL . 'assets/admin.js',
+			KIPPHARD_REQUEST_A_QUOTE_URL . 'assets/admin.js',
 			array(),
-			AGA_VERSION,
+			KIPPHARD_REQUEST_A_QUOTE_VERSION,
 			true
 		);
 	}
@@ -69,15 +72,16 @@ class Admin {
 	 * Einstellungen speichern.
 	 */
 	public function handle_save_settings() {
-		Helpers::guard_post( 'aga_save_settings' );
+		Helpers::guard_post( 'kipphard_request_a_quote_save_settings' );
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified in Helpers::guard_post() above.
 		$clean = Helpers::sanitize_settings( $_POST );
 		update_option( Helpers::OPT_SETTINGS, $clean );
 
 		wp_safe_redirect(
 			add_query_arg(
 				array(
-					'page'   => AGA_SLUG,
+					'page'   => KIPPHARD_REQUEST_A_QUOTE_SLUG,
 					'notice' => 'saved',
 				),
 				admin_url( 'admin.php' )
@@ -98,8 +102,8 @@ class Admin {
 			return;
 		}
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display value, no state change.
 		$notice   = isset( $_GET['notice'] ) ? sanitize_key( $_GET['notice'] ) : '';
-		$is_pro   = Helpers::is_pro();
 		$settings = (array) get_option( Helpers::OPT_SETTINGS, array() );
 		$defaults = Helpers::defaults();
 
@@ -114,6 +118,7 @@ class Admin {
 		$field_company   = isset( $settings['field_company'] ) ? (bool) $settings['field_company'] : true;
 		$field_phone     = isset( $settings['field_phone'] ) ? (bool) $settings['field_phone'] : false;
 		$field_message   = isset( $settings['field_message'] ) ? (bool) $settings['field_message'] : true;
+		$page_id         = isset( $settings['page_id'] ) ? absint( $settings['page_id'] ) : 0;
 
 		$all_cats = get_terms(
 			array(
@@ -122,23 +127,23 @@ class Admin {
 			)
 		);
 		?>
-		<div class="wrap aga-wrap">
-			<h1><?php esc_html_e( 'Angebotsanfrage – Einstellungen', 'angebotsanfrage' ); ?></h1>
+		<div class="wrap kip-admin aga-wrap">
+			<h1><?php esc_html_e( 'Angebotsanfrage – Settings', 'kipphard-request-a-quote' ); ?><span class="kip-admin__suite">Kipphard</span></h1>
 
 			<?php if ( 'saved' === $notice ) : ?>
 				<div class="notice notice-success is-dismissible">
-					<p><?php esc_html_e( 'Einstellungen gespeichert.', 'angebotsanfrage' ); ?></p>
+					<p><?php esc_html_e( 'Settings saved.', 'kipphard-request-a-quote' ); ?></p>
 				</div>
 			<?php endif; ?>
 
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-				<input type="hidden" name="action" value="aga_save_settings">
-				<?php wp_nonce_field( 'aga_save_settings' ); ?>
+				<input type="hidden" name="action" value="kipphard_request_a_quote_save_settings">
+				<?php wp_nonce_field( 'kipphard_request_a_quote_save_settings' ); ?>
 
 				<table class="form-table" role="presentation">
 					<tr>
 						<th scope="row">
-							<label for="aga-button-label"><?php esc_html_e( 'Button-Beschriftung', 'angebotsanfrage' ); ?></label>
+							<label for="aga-button-label"><?php esc_html_e( 'Button label', 'kipphard-request-a-quote' ); ?></label>
 						</th>
 						<td>
 							<input type="text" id="aga-button-label" name="button_label" class="regular-text"
@@ -146,32 +151,32 @@ class Admin {
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Modus', 'angebotsanfrage' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Mode', 'kipphard-request-a-quote' ); ?></th>
 						<td>
 							<label>
 								<input type="radio" name="mode" value="add"
 									<?php checked( $mode, 'add' ); ?>>
-								<?php esc_html_e( 'Neben Warenkorb-Button anzeigen', 'angebotsanfrage' ); ?>
+								<?php esc_html_e( 'Show next to Add to Cart button', 'kipphard-request-a-quote' ); ?>
 							</label><br>
 							<label>
 								<input type="radio" name="mode" value="replace"
 									<?php checked( $mode, 'replace' ); ?>>
-								<?php esc_html_e( 'Warenkorb-Button ersetzen', 'angebotsanfrage' ); ?>
+								<?php esc_html_e( 'Replace Add to Cart button', 'kipphard-request-a-quote' ); ?>
 							</label>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Anwenden auf', 'angebotsanfrage' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Apply to', 'kipphard-request-a-quote' ); ?></th>
 						<td>
 							<label>
 								<input type="radio" name="apply_to" value="all" id="aga-apply-all"
 									<?php checked( $apply_to, 'all' ); ?>>
-								<?php esc_html_e( 'Alle Produkte', 'angebotsanfrage' ); ?>
+								<?php esc_html_e( 'All products', 'kipphard-request-a-quote' ); ?>
 							</label><br>
 							<label>
 								<input type="radio" name="apply_to" value="categories" id="aga-apply-cats"
 									<?php checked( $apply_to, 'categories' ); ?>>
-								<?php esc_html_e( 'Nur bestimmte Kategorien', 'angebotsanfrage' ); ?>
+								<?php esc_html_e( 'Specific categories only', 'kipphard-request-a-quote' ); ?>
 							</label>
 							<div id="aga-categories-row" style="margin-top:8px;<?php echo ( 'categories' !== $apply_to ) ? 'display:none;' : ''; ?>">
 								<?php if ( ! is_wp_error( $all_cats ) && ! empty( $all_cats ) ) : ?>
@@ -183,96 +188,96 @@ class Admin {
 											</option>
 										<?php endforeach; ?>
 									</select>
-									<p class="description"><?php esc_html_e( 'Strg/Cmd gedrückt halten für Mehrfachauswahl.', 'angebotsanfrage' ); ?></p>
+									<p class="description"><?php esc_html_e( 'Hold Ctrl/Cmd to select multiple.', 'kipphard-request-a-quote' ); ?></p>
 								<?php else : ?>
-									<p class="description"><?php esc_html_e( 'Keine Produktkategorien gefunden.', 'angebotsanfrage' ); ?></p>
+									<p class="description"><?php esc_html_e( 'No product categories found.', 'kipphard-request-a-quote' ); ?></p>
 								<?php endif; ?>
 							</div>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Preise ausblenden', 'angebotsanfrage' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Hide prices', 'kipphard-request-a-quote' ); ?></th>
 						<td>
 							<label>
 								<input type="checkbox" name="hide_price" value="1"
 									<?php checked( $hide_price ); ?>>
-								<?php esc_html_e( 'Produktpreise auf Shop-Seiten ausblenden (CSS)', 'angebotsanfrage' ); ?>
+								<?php esc_html_e( 'Hide product prices on shop pages (CSS)', 'kipphard-request-a-quote' ); ?>
 							</label>
 						</td>
 					</tr>
 					<tr>
 						<th scope="row">
-							<label for="aga-recipient-email"><?php esc_html_e( 'Empfänger-E-Mail', 'angebotsanfrage' ); ?></label>
+							<label for="aga-recipient-email"><?php esc_html_e( 'Recipient email', 'kipphard-request-a-quote' ); ?></label>
 						</th>
 						<td>
 							<input type="email" id="aga-recipient-email" name="recipient_email" class="regular-text"
 								value="<?php echo esc_attr( $recipient_email ); ?>">
-							<p class="description"><?php esc_html_e( 'An diese Adresse werden neue Anfragen gesendet.', 'angebotsanfrage' ); ?></p>
+							<p class="description"><?php esc_html_e( 'New requests will be sent to this address.', 'kipphard-request-a-quote' ); ?></p>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Formularfelder', 'angebotsanfrage' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Form fields', 'kipphard-request-a-quote' ); ?></th>
 						<td>
 							<label>
 								<input type="checkbox" name="field_name" value="1" <?php checked( $field_name ); ?>>
-								<?php esc_html_e( 'Name (Pflichtfeld)', 'angebotsanfrage' ); ?>
+								<?php esc_html_e( 'Name (required)', 'kipphard-request-a-quote' ); ?>
 							</label><br>
 							<label>
 								<input type="checkbox" name="field_company" value="1" <?php checked( $field_company ); ?>>
-								<?php esc_html_e( 'Unternehmen', 'angebotsanfrage' ); ?>
+								<?php esc_html_e( 'Company', 'kipphard-request-a-quote' ); ?>
 							</label><br>
 							<label>
 								<input type="checkbox" name="field_phone" value="1" <?php checked( $field_phone ); ?>>
-								<?php esc_html_e( 'Telefon', 'angebotsanfrage' ); ?>
+								<?php esc_html_e( 'Phone', 'kipphard-request-a-quote' ); ?>
 							</label><br>
 							<label>
 								<input type="checkbox" name="field_message" value="1" <?php checked( $field_message ); ?>>
-								<?php esc_html_e( 'Nachricht', 'angebotsanfrage' ); ?>
+								<?php esc_html_e( 'Message', 'kipphard-request-a-quote' ); ?>
 							</label>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							<label for="aga-page-id"><?php esc_html_e( 'Quote list page', 'kipphard-request-a-quote' ); ?></label>
+						</th>
+						<td>
+							<?php
+							wp_dropdown_pages(
+								array(
+									'name'              => 'page_id',
+									'id'                => 'aga-page-id',
+									'selected'          => $page_id,
+									'show_option_none'  => __( '— Select page —', 'kipphard-request-a-quote' ),
+									'option_none_value' => '0',
+								)
+							);
+							?>
+							<p class="description"><?php esc_html_e( 'Page containing the [kipphard_request_a_quote] shortcode. Used for the "View quote list" link after adding a product.', 'kipphard-request-a-quote' ); ?></p>
 						</td>
 					</tr>
 				</table>
 
-				<?php submit_button( __( 'Einstellungen speichern', 'angebotsanfrage' ) ); ?>
+				<?php if ( class_exists( '\Kipphard\Shared\Appearance' ) ) : ?>
+					<h2 class="title"><?php esc_html_e( 'Appearance', 'kipphard-request-a-quote' ); ?></h2>
+					<table class="form-table" role="presentation">
+						<?php \Kipphard\Shared\Appearance::render_fields( $settings ); ?>
+					</table>
+				<?php endif; ?>
+
+				<?php submit_button( __( 'Save settings', 'kipphard-request-a-quote' ) ); ?>
 			</form>
 
-			<?php if ( $is_pro ) : ?>
+			<?php if ( class_exists( __NAMESPACE__ . '\\Order_Converter' ) ) : ?>
 
 				<hr>
 				<div class="card aga-pro-settings" style="max-width:680px;padding:20px 24px;margin-top:20px;">
-					<h2><?php esc_html_e( 'Pro-Funktionen', 'angebotsanfrage' ); ?></h2>
-					<p><?php esc_html_e( 'Angebotsanfrage Pro ist aktiv.', 'angebotsanfrage' ); ?></p>
+					<h2><?php esc_html_e( 'Pro features', 'kipphard-request-a-quote' ); ?></h2>
+					<p><?php esc_html_e( 'Angebotsanfrage Pro is active.', 'kipphard-request-a-quote' ); ?></p>
 					<ul>
-						<li><?php esc_html_e( 'Angebot → WooCommerce-Bestellung konvertieren (direkt im Admin)', 'angebotsanfrage' ); ?></li>
-						<li><?php esc_html_e( 'PDF-Angebotsdokument generieren', 'angebotsanfrage' ); ?></li>
-						<li><?php esc_html_e( 'Benutzerdefinierte Formularfelder', 'angebotsanfrage' ); ?></li>
+						<li><?php esc_html_e( 'Convert quote → WooCommerce order (directly in admin)', 'kipphard-request-a-quote' ); ?></li>
+						<li><?php esc_html_e( 'Generate PDF quote document', 'kipphard-request-a-quote' ); ?></li>
+						<li><?php esc_html_e( 'Custom form fields', 'kipphard-request-a-quote' ); ?></li>
 					</ul>
-				</div>
-
-			<?php else : ?>
-
-				<hr>
-				<div class="card aga-pro-teaser" style="max-width:680px;padding:20px 24px;margin-top:20px;background:#f6f7f7;border:1px dashed #a7aaad;">
-					<h2><?php esc_html_e( 'Angebotsanfrage Pro', 'angebotsanfrage' ); ?></h2>
-					<ul class="aga-pro-features">
-						<li>
-							<span class="dashicons dashicons-cart"></span>
-							<?php esc_html_e( 'Angebot direkt in eine WooCommerce-Bestellung umwandeln', 'angebotsanfrage' ); ?>
-						</li>
-						<li>
-							<span class="dashicons dashicons-pdf"></span>
-							<?php esc_html_e( 'PDF-Angebotsdokument für Kunden generieren', 'angebotsanfrage' ); ?>
-						</li>
-						<li>
-							<span class="dashicons dashicons-editor-ul"></span>
-							<?php esc_html_e( 'Eigene Formularfelder ergänzen', 'angebotsanfrage' ); ?>
-						</li>
-					</ul>
-					<p>
-						<a href="https://products.kipphard.com/angebotsanfrage" target="_blank" rel="noopener noreferrer" class="button button-secondary">
-							<?php esc_html_e( 'Jetzt upgraden', 'angebotsanfrage' ); ?>
-						</a>
-					</p>
 				</div>
 
 			<?php endif; ?>
